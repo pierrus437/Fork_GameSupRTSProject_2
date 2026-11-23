@@ -33,6 +33,15 @@ namespace GS
             _enemyManager = FindAnyObjectByType<EnemyManager>();
         }
 
+        public void TryUpgrade()
+        {
+            if (_towerData.HasNextLevel)
+            {
+                gameObject.transform.localScale = 1.5f * gameObject.transform.localScale;
+                _towerData = _towerData.NextLevelTowerData;
+            }
+        }
+
         private void Update()
         {
             _timerAttack += Time.deltaTime;

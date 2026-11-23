@@ -10,10 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e4d3972098cb7be46863e9026f3d7b46, type: 3}
-  m_Name: TW_Archer
+  m_Name: TW_Archer_l0
   m_EditorClassIdentifier: Assembly-CSharp::GS.TowerData
   _cost: 50
   _range: 10
   _ratePerSeconds: 1
   _towerTargetingMode: 1
   _damage: 2
+  _nextLevelTowerData: {fileID: 11400000, guid: 473d6cbc6ed95c9438dfe35cf3fc6301, type: 2}

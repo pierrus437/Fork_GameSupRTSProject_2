@@ -14,11 +14,13 @@ namespace GS
 
         private BuildSpot _highlightedBuildSpot;
         private BuildSpotUI _uiBuildSpotInstance;
+        private TowerManager _towerManager;
         
         private void Start()
         {
             _buildSpots = GetComponentsInChildren<BuildSpot>().ToList();
-            FindAnyObjectByType<TowerManager>()._towerBuilt += OnTowerBuilt;
+            _towerManager = FindAnyObjectByType<TowerManager>();
+            _towerManager._towerBuilt += OnTowerBuilt;
         }
 
         private void OnDestroy()
@@ -58,6 +60,10 @@ namespace GS
                             
                             _uiBuildSpotInstance = Instantiate(_uiBuildSpotPrefab, _highlightedBuildSpot.transform);
                             _uiBuildSpotInstance.Init(_highlightedBuildSpot);
+                        }
+                        else if (buildSpot.State == BuildSpotState.Occupied && hasClickMouse)
+                        {
+                            _towerManager.UpgradeTower(buildSpot);
                         }
                     }
                 }
